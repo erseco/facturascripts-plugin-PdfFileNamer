@@ -1,17 +1,18 @@
-# PdfFileNamer
+# PdfFileNamer para FacturaScripts
 
-[![codecov](https://codecov.io/gh/erseco/facturascripts-plugin-PdfFileNamer/branch/main/graph/badge.svg)](https://codecov.io/gh/erseco/facturascripts-plugin-PdfFileNamer)
+[![Probar en Playground](https://img.shields.io/badge/Playground-Probar%20ahora-007bff)](https://erseco.github.io/facturascripts-playground/?blueprint=https%3A%2F%2Fraw.githubusercontent.com%2Ferseco%2Ffacturascripts-plugin-PdfFileNamer%2Frefs%2Fheads%2Fmain%2Fblueprint.json)
+[![Versión](https://img.shields.io/github/v/release/erseco/facturascripts-plugin-PdfFileNamer?label=versi%C3%B3n)](https://github.com/erseco/facturascripts-plugin-PdfFileNamer/releases/latest)
+[![CI](https://github.com/erseco/facturascripts-plugin-PdfFileNamer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/erseco/facturascripts-plugin-PdfFileNamer/actions/workflows/ci.yml)
+[![Cobertura](https://codecov.io/gh/erseco/facturascripts-plugin-PdfFileNamer/branch/main/graph/badge.svg)](https://codecov.io/gh/erseco/facturascripts-plugin-PdfFileNamer)
+[![FacturaScripts mínimo](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Ferseco%2Ffacturascripts-plugin-PdfFileNamer%2Fmain%2Ffacturascripts.ini&search=min_version%5Cs*%3D%5Cs*(%5B%5Cd.%5D%2B)&replace=%E2%89%A5%20%241&label=FacturaScripts&color=007bff)](https://facturascripts.com)
 
 Plugin para FacturaScripts 2025.43 o superior que permite personalizar los nombres de los archivos PDF generados para cada tipo de documento comercial.
 
-<a href="https://erseco.github.io/facturascripts-playground/?blueprint=https%3A%2F%2Fraw.githubusercontent.com%2Ferseco%2Ffacturascripts-plugin-PdfFileNamer%2Frefs%2Fheads%2Fmain%2Fblueprint.json">
-  <img src="https://raw.githubusercontent.com/erseco/facturascripts-playground/main/ogimage.png" alt="Try PdfFileNamer in your browser" width="220">
-</a><br>
-<small><a href="https://erseco.github.io/facturascripts-playground/?blueprint=https%3A%2F%2Fraw.githubusercontent.com%2Ferseco%2Ffacturascripts-plugin-PdfFileNamer%2Frefs%2Fheads%2Fmain%2Fblueprint.json">Try in your browser</a></small>
+<p align="center">
+  <img src=".github/screenshot.png" alt="Configuración de los patrones de nombres de PDF" width="700">
+</p>
 
-![Configuracion de PdfFileNamer](.github/screnshot.png)
-
-## Funcionalidades
+## Características
 
 - Configura patrones personalizados para los nombres de archivos PDF
 - Soporta diferentes patrones para cada tipo de documento:
@@ -20,48 +21,47 @@ Plugin para FacturaScripts 2025.43 o superior que permite personalizar los nombr
   - Presupuestos de cliente
   - Pedidos de cliente y proveedor
   - Albaranes de cliente y proveedor
-- Tokens dinamicos que se reemplazan con datos del documento
+- Tokens dinámicos que se reemplazan con datos del documento
 
 ## Requisitos
 
 - FacturaScripts 2025.43 o superior (usa los pipes `qrSubtitleHeader` y `qrSubtitleAfterLines` de `PDFDocument`)
-- PHP 8.2 o superior
+- PHP 8.1 o superior
 
-## Instalacion
+## Instalación
 
-1. Descarga el archivo ZIP del plugin
-2. Ve a **Admin > Plugins** en FacturaScripts
-3. Sube el archivo ZIP
-4. Activa el plugin
+1. Descarga el ZIP desde [Releases](../../releases/latest)
+2. Ve a **Panel de Admin > Plugins** en FacturaScripts
+3. Sube el archivo ZIP y activa el plugin
 
-## Configuracion
+## Configuración
 
-1. Ve a **Admin > Configuracion > Nombres de PDF**
+1. Ve a **Admin > Configuración > Nombres de PDF**
 2. Define los patrones para cada tipo de documento
 3. Guarda los cambios
 
 ## Tokens disponibles
 
-| Token | Descripcion |
+| Token | Descripción |
 |-------|-------------|
-| `{code}` | Codigo del documento (ej: FAC2026-0001) |
-| `{number}` | Numero del documento |
-| `{serie}` | Codigo de serie |
+| `{code}` | Código del documento (ej: FAC2026-0001) |
+| `{number}` | Número del documento |
+| `{serie}` | Código de serie |
 | `{date}` | Fecha del documento (YYYY-MM-DD) |
-| `{year}` | Ano de la fecha |
-| `{month}` | Mes de la fecha (2 digitos) |
-| `{day}` | Dia de la fecha (2 digitos) |
+| `{year}` | Año de la fecha |
+| `{month}` | Mes de la fecha (2 dígitos) |
+| `{day}` | Día de la fecha (2 dígitos) |
 | `{company}` | Nombre corto de la empresa |
 | `{company_cif}` | CIF/NIF de la empresa |
-| `{customer}` | Razon social del cliente |
+| `{customer}` | Razón social del cliente |
 | `{customer_cif}` | CIF/NIF del cliente |
-| `{supplier}` | Razon social del proveedor |
+| `{supplier}` | Razón social del proveedor |
 | `{supplier_cif}` | CIF/NIF del proveedor |
 | `{doctype}` | Tipo de documento (ej: FacturaCliente) |
 
 ## Ejemplos de patrones
 
-| Patron | Resultado |
+| Patrón | Resultado |
 |--------|-----------|
 | `{company}_{code}` | MiEmpresa_FAC2026-0001 |
 | `{year}/{month}/{code}_{customer}` | 2026_01_FAC2026-0001_ClienteX |
@@ -70,8 +70,8 @@ Plugin para FacturaScripts 2025.43 o superior que permite personalizar los nombr
 
 ## Notas
 
-- Si el patron esta vacio, se usara el nombre por defecto de FacturaScripts
-- Los caracteres especiales se reemplazan automaticamente por guiones bajos
+- Si el patrón está vacío, se usará el nombre por defecto de FacturaScripts
+- Los caracteres especiales se reemplazan automáticamente por guiones bajos
 - El nombre del archivo se limita a 200 caracteres
 
 ## Desarrollo
@@ -83,10 +83,10 @@ make up
 # Ejecutar tests
 make test
 
-# Verificar estilo de codigo
+# Verificar estilo de código
 make lint
 
-# Corregir estilo de codigo
+# Corregir estilo de código
 make format
 
 # Crear paquete ZIP
@@ -95,7 +95,7 @@ make package VERSION=1
 
 ## Licencia
 
-LGPL v3. Ver archivo [LICENSE](LICENSE).
+LGPL-3.0. Ver [LICENSE](LICENSE) para más detalles.
 
 ## Autor
 
