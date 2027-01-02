@@ -12,6 +12,7 @@
 /tests/                 export-ignore
 
 # Documentation and examples
+/AGENTS.md              export-ignore
 /CLAUDE.md              export-ignore
 /examples/              export-ignore
 /QUICKSTART.md          export-ignore
